@@ -1,0 +1,13 @@
+
+{
+  "version": 1,
+  "uniforms": [],
+  "samplers": {},
+  "opaqueDrawBuffers": [0, 1, 2, 6],
+  "translucentDrawBuffers": [3, 4],
+  "blending": {
+    "-1": "SRC_ALPHA ONE_MINUS_SRC_ALPHA ONE ONE_MINUS_SRC_ALPHA",
+    "1": "off"
+  },
+  "excludeLodsFromVanillaDepth": true
+}

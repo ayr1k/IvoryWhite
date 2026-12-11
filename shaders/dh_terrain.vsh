@@ -1,0 +1,3 @@
+#version 430 compatibility
+#define IV_SOLID
+#include "/lib/dh_vertex.glsl"
