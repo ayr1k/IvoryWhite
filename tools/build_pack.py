@@ -61,6 +61,9 @@ def check_options(config):
         required.update(f"option.{name}.comment" for name in shown)
         required.update(f"screen.{screen}" for screen in screens)
         required.update(f"profile.{profile}" for profile in profiles)
+        for name, values in options.items():
+            if name not in config["sliders"].split() and values != ["true", "false"]:
+                required.update(f"value.{name}.{value}" for value in values)
         missing = required - labels.keys()
         if missing:
             raise ValueError(f"{locale} is missing: {', '.join(sorted(missing))}")
@@ -95,7 +98,7 @@ def check_shaders(files):
 
 def main():
     parser = ArgumentParser(description="Build the IvoryWhite Iris ZIP.")
-    parser.add_argument("output", nargs="?", type=Path, default=ROOT / "dist/IvoryWhite-0.2.0.zip")
+    parser.add_argument("output", nargs="?", type=Path, default=ROOT / "dist/IvoryWhite-0.2.1.zip")
     output = parser.parse_args().output
     shaders = sorted(file for file in SHADERS.rglob("*") if file.is_file())
     check_shaders(shaders)

@@ -37,6 +37,33 @@ vec3 sunIrradiance() {
     float altitude = sunDirection().y;
     vec3 color = mix(vec3(3.7, 1.67, 0.56), vec3(3.8, 3.69, 3.29),
                      smoothstep(0.02, 0.54, altitude));
+#if SUN_TEMPERATURE != 6000
+    // Linear RGB ratios of Planckian whites relative to the original noon sun.
+    // Keep the same luminance at every elevation, even during golden hour.
+#if SUN_TEMPERATURE == 3200
+    const vec3 gain = vec3(1.54173, 0.88572, 0.34188);
+#elif SUN_TEMPERATURE == 3800
+    const vec3 gain = vec3(1.35074, 0.93265, 0.50635);
+#elif SUN_TEMPERATURE == 4500
+    const vec3 gain = vec3(1.19535, 0.96638, 0.68545);
+#elif SUN_TEMPERATURE == 5000
+    const vec3 gain = vec3(1.11449, 0.98179, 0.80044);
+#elif SUN_TEMPERATURE == 5500
+    const vec3 gain = vec3(1.05092, 0.99250, 0.90510);
+#elif SUN_TEMPERATURE == 6500
+    const vec3 gain = vec3(0.95849, 1.00527, 1.08590);
+#elif SUN_TEMPERATURE == 7000
+    const vec3 gain = vec3(0.92415, 1.00897, 1.16364);
+#elif SUN_TEMPERATURE == 7500
+    const vec3 gain = vec3(0.89535, 1.01157, 1.23404);
+#elif SUN_TEMPERATURE == 8000
+    const vec3 gain = vec3(0.87091, 1.01337, 1.29788);
+#else
+    const vec3 gain = vec3(0.83182, 1.01539, 1.40867);
+#endif
+    vec3 tinted = color * gain;
+    color = tinted * (luminance(color) / luminance(tinted));
+#endif
     return color * smoothstep(-0.013, 0.20, altitude) * (1.0 - 0.85 * rainStrength)
          * (float(SUN_INTENSITY) * 0.01);
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- Added a 3200–9000 K sunlight control. The same daylight color feeds surfaces, stained glass, clouds, reflections and shafts. The default 6000 K keeps the previous daylight source.
+- Added Classic, Natural, Cinematic, Warm Film and Cool styles with adjustable strength. Natural is the new default. Classic restores the 0.2.0 grade.
+- Added midtone contrast, shadow detail and highlight compression. The new controls stay independent of the four quality presets.
+- The eight menus now cover 59 settings. The pack builder also checks localized names for all style and diagnostic selections.
+
 ## 0.2.0
 
 - First public release under GPL-2.0-only.
